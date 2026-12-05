@@ -96,8 +96,8 @@ below).
 
 ## Verification (4 Dec 2026)
 
-- `entry.png`: 1024×1024, **577,091 bytes**,
-  sha256 `fd1e43ea26f61cd3cee5415a337e00464140f9072052ef9e26ed0f77b450ff51`
+- `entry.png`: 1024×1024, **584,866 bytes**,
+  sha256 `bf92f803dc0a28577bf8d96d8e1f5bacfeb552ba32caa1acbe47ba40bf493009`
   (identical across two `main.ts` runs).
 - Render check: 0 broken images, 0 console errors, 0 page overflow, 0 card
   internal overflow; all 19 ALSO rows fit whole (0 truncated); all 13
@@ -115,16 +115,15 @@ below).
   1969 · Brent $91.63, gold −2.2% · TPNW 75 nations · IMO delayed to
   2029 · Niemann 68 → −8, McIlroy 6 back · Human zoo 6 remains, 134
   years · Kim 44 years, 2 meetings with Xi.
-- File size note: 577,091 bytes is above the 300–400 KB target. The design
+- File size note: 584,866 bytes is above the 300–400 KB target. The design
   ladder was applied (scenes re-encoded q82 → q78); the PNG barely moved
   (~9 KB), because its size comes from flat-colour areas and text, not
   scene JPEG quality. No content was cut to chase the target — v3 shipped
   at 648,617 bytes, and size does not correlate with rank.
-- One documented deviation: ALSO rows carry headline + source, as in v3
-  and design §4.5 — the status pill does not fit on the same row at the
-  9.5 px floor together with the full headline and source (the longest
-  rows already need the full width). Pills for the ALSO stories are listed
-  in the content spec; every scene card carries its pill on the page.
+- ALSO status pills on all 19 rows (added in commit 3a5e713): 12 CONFIRMED,
+  5 OFFICIAL, 2 REPORTED — fixed 64 px width, right-aligned; 8 headlines
+  were shortened so the pill fits on the same row at the 9.5 px floor.
+  Every scene card carries its pill on the page as well.
 - Static site (`~/workspace/news-image-20261204-site/`, offline
   `index.html` + `entry.png`, zero external references) screenshotted at
   1280×720 and checked clean.
