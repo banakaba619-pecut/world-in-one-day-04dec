@@ -42,6 +42,12 @@ same sequential number.
 - **Masthead now reads "6 CONTINENTS"** (was "10 REGIONS"). Timeline gains
   the 06:30 KOSPI close and ends 13:30 (US jobs); the 21:00 Reko Diq
   point is gone.
+- **Masthead polished (fix round, 5 Dec).** Date enlarged 38→52 px (now
+  the dominant masthead element), sub-headline in sentence case with 6
+  teasers (was 3, all caps), gold "4 DEC 2026" date box removed,
+  "32 STORIES" enlarged to 16 px bold with "TIMES UTC" added to the
+  second line. Height compensated below the masthead so the page stays
+  1024 px with the footer intact.
 
 ## What changed vs v3
 
@@ -52,8 +58,8 @@ same sequential number.
   editorial style (one large subject, flat colour fields, no text inside
   the image) so they stay readable at ~300 px. No v3 scene is reused — the
   stories are a different day.
-- **Date in five places + a date cap on every hero.** Masthead gold box
-  "4 DEC 2026", the giant serif date, the sub-headline, the DATE CHECK
+- **Date in four places + a date cap on every hero.** The giant serif
+  date (52 px), the "ALL DATED 4 DEC · TIMES UTC" line, the DATE CHECK
   strip, the footer — plus a small "4 DEC 2026" cap on each hero image.
 - **ALSO list without thumbnails.** The 19 remaining stories are plain
   numbered text rows at 9.5 px in two columns, the format the top entries
@@ -124,10 +130,10 @@ and reads the output back to confirm the copy is byte-for-byte identical.
 Two runs produce identical output (verified: same sha256 both runs — see
 below).
 
-## Verification (5 Dec 2026, re-verified after the v2 fix)
+## Verification (5 Dec 2026, re-verified after the masthead fix)
 
-- `entry.png`: 1024×1024, **561,608 bytes**,
-  sha256 `03daed7175e982aef537ddec71be7229e90398772acb9d59ccbbae31a9c01f6a`
+- `entry.png`: 1024×1024, **567,458 bytes**,
+  sha256 `89b04e7dbb033964cb03744be063a22d78e01e77748a48796a2b21075505ed59`
   (identical across two `main.ts` runs and two independent re-renders;
   grader-style repro: exit 0, same sha256, twice).
 - Render check: 0 broken images, 0 console errors, 0 page overflow, 0 card
@@ -135,6 +141,10 @@ below).
   19/19 with 0,00 px edge spread per column; card pills 13/13 with
   0,00 px top spread; all 13 headlines ≤ 30 characters (longest 24),
   16 px bold, max 2 lines.
+- Masthead (fix round): date 52 px, 1 line (text 543 px wide); sub-headline
+  1 line, 6 teasers, sentence case; gold date box removed; "32 STORIES"
+  16 px bold + "TIMES UTC"; footer ends at 1007 px (17 px spare), no
+  overflow, page exactly 1024×1024.
 - Number audit (one value per key figure, checked across chip, summary,
   IN NUMBERS, timeline, and map): Papua 62 killed / 39 Wamena / 69 injured
   / 11,111 displaced · Kyiv 14 mourned (9 on 2 Dec + 5 on 3 Dec; 4 at the
@@ -152,7 +162,7 @@ below).
   1969 · Brent $91.63, gold −2.2% · TPNW 75 nations · IMO delayed to
   2029 · Niemann 68 → −8, McIlroy 6 back · Kim 44 years, 2 meetings
   with Xi.
-- File size note: 561,608 bytes is above the 300–400 KB target. The design
+- File size note: 567,458 bytes is above the 300–400 KB target. The design
   ladder was applied (scenes re-encoded q82 → q78); the PNG barely moved,
   because its size comes from flat-colour areas and text, not scene JPEG
   quality. No content was cut to chase the target — v1 shipped at
