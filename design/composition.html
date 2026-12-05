@@ -17,7 +17,7 @@ body{background:#888;font-family:Arial,Helvetica,sans-serif}
 .nums b{font-size:24px;color:#D9A441;display:block;line-height:1.15}
 .nums span{font-size:8px;letter-spacing:.5px;color:#F5EFE0}
 .heroes{display:flex;gap:8px;padding:5px 12px 0}
-.card{background:#fff;border:1px solid #999;position:relative}
+.card{background:#fff;border:1px solid #999;position:relative;display:flex;flex-direction:column}
 .card.hero{flex:1}
 .card.small{width:196px;flex:none}
 .imgwrap{position:relative;overflow:hidden}
@@ -31,7 +31,8 @@ body{background:#888;font-family:Arial,Helvetica,sans-serif}
 .card p{font-size:10px;line-height:1.18;padding:0 6px}
 .hero p{font-size:10.5px;line-height:1.2}
 .why{font-size:9.5px;font-style:italic;color:#14594C;padding-top:1px}
-.meta{display:flex;justify-content:space-between;align-items:center;padding:2px 6px 3px}
+.meta{display:flex;justify-content:space-between;align-items:flex-end;padding:2px 6px 3px;margin-top:auto}
+.meta .pill{flex:none;width:64px;text-align:center}
 .src{font-size:8.5px;color:#5B6770}.pill{color:#fff;font-size:8px;font-weight:bold;padding:2px 5px;letter-spacing:.5px}
 .grid{display:flex;flex-wrap:wrap;gap:6px 5px;padding:4px 12px 0}
 .alsohead{margin:3px 12px 0;background:#12263F;color:#F5EFE0;font-size:11px;font-weight:bold;letter-spacing:1px;padding:2px 8px}
