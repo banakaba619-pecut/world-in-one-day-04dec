@@ -130,10 +130,10 @@ and reads the output back to confirm the copy is byte-for-byte identical.
 Two runs produce identical output (verified: same sha256 both runs — see
 below).
 
-## Verification (5 Dec 2026, re-verified after the map-key fix)
+## Verification (5 Dec 2026, re-verified after the bottom2 fix)
 
-- `entry.png`: 1024×1024, **567,028 bytes**,
-  sha256 `d5c7c3387a344d1b8d8d0a457fee04c6fe7021c6067a81773c29ad2cc775b4e5`
+- `entry.png`: 1024×1024, **566,893 bytes**,
+  sha256 `d0d0856739d213483c284717197a55092aa6f50b276ef596032022ceb6a354fc`
   (identical across two `main.ts` runs and two independent re-renders;
   grader-style repro: exit 0, same sha256, twice).
 - Render check: 0 broken images, 0 console errors, 0 page overflow, 0 card
@@ -143,21 +143,27 @@ below).
   16 px bold, max 2 lines.
 - Masthead (fix round): date 52 px, 1 line (text 543 px wide); sub-headline
   1 line, 6 teasers, sentence case; gold date box removed; "32 STORIES"
-  16 px bold + "TIMES UTC"; footer ends at 1000 px (24 px spare), no
+  16 px bold + "TIMES UTC"; footer ends at 1024 px (0 px spare), no
   overflow, page exactly 1024×1024.
 - ALSO/bottom (fix round): ALSO block full navy #12263F to row 32 (cream
   headlines, gold numbers, light-grey sources; pills unchanged, 19/19 with
   0,00 px edge spread); timeline times in red chips (6/6, single line,
   8.5 px); map key shortened to a header above the map ("Pins 1–13 · every
-  story dated 4 December"); DATE CHECK border + header toned down to navy
-  #12263F, text unchanged; footer legend as coloured chips on a full navy
+  story dated 4 December"); DATE CHECK pale-red background #F9E2E2 with
+  muted-red border #D98888 and dark-red header #8B1A1A, text unchanged;
+  footer legend as coloured chips on a full navy
   strip (OFFICIAL green, CONFIRMED blue, REPORTED orange, CLAIM red,
   SCHEDULED grey).
+- Bottom2 (fix round): footer extended to the page bottom edge — ends at
+  1024 px (0 px cream spare, was 1000 px / 24 px); gold 3 px line
+  #D9A441 under the ALSO header; DATE CHECK background #F9E2E2, border
+  #D98888, header #8B1A1A (reverses the earlier navy border at the user's
+  request); ALSO pills still 19/19 with 0,00 px edge spread.
 - Map key (fix round): header now one line — "WHERE IT HAPPENED" bold left,
   "Pins 1–13 · every story dated 4 December" right (was two lines); map
   raised 11.6 px (top 887 → 875 px); gap above header 1 → 0 px; pins
   unchanged in the SVG (same locations, same size); ALSO pills still 19/19
-  with 0,00 px edge spread; footer ends at 1000 px (24 px spare).
+  with 0,00 px edge spread; footer ends at 1024 px (0 px spare).
 - Number audit (one value per key figure, checked across chip, summary,
   IN NUMBERS, timeline, and map): Papua 62 killed / 39 Wamena / 69 injured
   / 11,111 displaced · Kyiv 14 mourned (9 on 2 Dec + 5 on 3 Dec; 4 at the
