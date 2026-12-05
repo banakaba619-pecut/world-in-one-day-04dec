@@ -34,25 +34,27 @@ body{background:#888;font-family:Arial,Helvetica,sans-serif}
 .meta .pill{flex:none;width:64px;text-align:center}
 .src{font-size:8.5px;color:#5B6770}.pill{color:#fff;font-size:8px;font-weight:bold;padding:2px 5px;letter-spacing:.5px}
 .grid{display:flex;flex-wrap:wrap;gap:6px 5px;padding:2px 12px 0}
-.alsohead{margin:2px 12px 0;background:#12263F;color:#F5EFE0;font-size:11px;font-weight:bold;letter-spacing:1px;padding:2px 8px}
-.alsowrap{display:flex;gap:10px;padding:3px 12px 0}
+.alsohead{margin:2px 0 0;background:#12263F;color:#F5EFE0;font-size:11px;font-weight:bold;letter-spacing:1px;padding:2px 12px}
+.alsowrap{display:flex;gap:10px;padding:3px 12px 2px;background:#12263F}
 .acol{flex:1;min-width:0}
-.arow{display:flex;align-items:center;height:14px;border-bottom:1px solid #D8CFB8;gap:5px}
-.anum{color:#C8102E;font-weight:bold;font-size:10px;flex:none;width:14px;text-align:right}
-.ahead{font-size:9.5px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-.ahead em{color:#5B6770;font-style:normal}
+.arow{display:flex;align-items:center;height:14px;border-bottom:1px solid rgba(245,239,224,.25);gap:5px}
+.anum{color:#D9A441;font-weight:bold;font-size:10px;flex:none;width:14px;text-align:right}
+.ahead{font-size:9.5px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;color:#F5EFE0}
+.ahead em{color:#A9B7C2;font-style:normal}
 .arow .pill{flex:none;width:64px;text-align:center;margin-left:auto}
 .tl{display:flex;margin:3px 12px 0;border-top:2px solid #C8102E;border-bottom:2px solid #C8102E;padding:2px 0}
-.tl div{flex:1;text-align:center;font-size:9px}
-.tl b{color:#C8102E}
+.tl div{flex:1;text-align:center;font-size:8.5px}
+.tl b{background:#C8102E;color:#fff;padding:0 3px}
 .bottom{display:flex;gap:10px;padding:1px 12px 0}
 .mapbox{width:400px;flex:none}
 .mapbox img{width:400px;height:94px;display:block;border:1px solid #999;background:#C4DEE4}
-.mapkey{font-size:8px;line-height:1.4;color:#12263F}
-.dc{flex:1;border:1px solid #C8102E;padding:4px 8px}
-.dc h3{color:#C8102E;font-size:10px;letter-spacing:.5px}
+.maphead{font-size:10px;font-weight:bold;line-height:1.2;color:#12263F;margin-bottom:2px}
+.maphead span{display:block;font-size:8px;font-weight:normal;line-height:1.2}
+.dc{flex:1;border:1px solid #12263F;padding:4px 8px}
+.dc h3{color:#12263F;font-size:10px;letter-spacing:.5px}
 .dc p{font-size:9px;line-height:1.5}
-.foot{margin:3px 12px 0;border-top:2px solid #12263F;padding-top:2px;font-size:8px;line-height:1.4;color:#12263F}
+.foot{margin:3px 0 0;background:#12263F;padding:2px 12px 3px;font-size:8px;line-height:1.4;color:#F5EFE0}
+.fpill{color:#fff;font-size:8px;font-weight:bold;padding:0 4px;letter-spacing:.5px}
 </style></head><body><div class="page">
 <div class="mast"><div class="t1">THE WORLD IN ONE DAY</div>
 <div class="t2"><b>32 STORIES</b><br>6 CONTINENTS &middot; ALL DATED 4 DEC &middot; TIMES UTC</div></div>
@@ -77,9 +79,8 @@ body{background:#888;font-family:Arial,Helvetica,sans-serif}
 <div><b>11:46 UTC</b> Leaflets over Havana</div>
 <div><b>13:14 UTC</b> IMO carbon talks end, no deal</div>
 <div><b>13:30 UTC</b> US jobs: payrolls &minus;6,000</div></div>
-<div class="bottom"><div class="mapbox"><img src="svg/world-map-20261204.svg">
-<div class="mapkey">WHERE IT HAPPENED &mdash; 1 KYIV &middot; 2 STRAIT OF HORMUZ &middot; 3 WAMENA &middot; 4 PYONGYANG &middot; 5 SAROV &middot; 6 SEOUL &middot; 7 ROME &middot; 8 LUVUNGI &middot; 9 RAFAH &middot; 10 BEIRUT &middot; 11 MAIQUET&Iacute;A &middot; 12 HAVANA &middot; 13 SYDNEY</div></div>
+<div class="bottom"><div class="mapbox"><div class="maphead">WHERE IT HAPPENED<span>Pins 1&ndash;13 &middot; every story dated 4 December</span></div><img src="svg/world-map-20261204.svg"></div>
 <div class="dc"><h3>DATE CHECK &mdash; NOT 4 DECEMBER, LEFT OUT</h3>
 <p>Champions League &mdash; <b>Wed 25 Nov</b> &middot; Europa Clipper &mdash; <b>3 Dec 20:14 UTC</b> &middot; Sumatra 811 &mdash; <b>unvalidated Thursday dashboard</b>; BNPB corrected to 770 dead, 463 missing &middot; Huang hearing &middot; Kim&rsquo;s train &middot; Nepal 3,915 &mdash; <b>all 3 Dec</b> &middot; Kyiv strikes 2&ndash;3 Dec &mdash; only the 4 Dec mourning counts; also 3 Dec: Houthi attack, Witkoff&ndash;Kushner, Dem seat 260, Carney plan; 1&ndash;2 Dec: California storm, French poverty.<br>* China tunnel fire (26 dead) and the Monet centenary fall on 5 Dec &mdash; after our news day.</p></div></div>
-<div class="foot">HOW SURE: <b>OFFICIAL</b> = an authority&rsquo;s word &middot; <b>CONFIRMED</b> = 2+ outlets &middot; <b>REPORTED</b> = one outlet &middot; <b>CLAIM</b> = one side, unverified &middot; <b>SCHEDULED</b> = due after our cut-off. Scenes are drawn illustrations, not photographs. Every story happened or was first reported on Fri 4 Dec 2026. * $162B is Kyiv&rsquo;s claim, not a verified total; Duterte trial vote tentatively set for 16&ndash;17 Dec.</div>
+<div class="foot">HOW SURE: <span class="fpill" style="background:#1E7D32">OFFICIAL</span> = an authority&rsquo;s word &middot; <span class="fpill" style="background:#1565C0">CONFIRMED</span> = 2+ outlets &middot; <span class="fpill" style="background:#E65100">REPORTED</span> = one outlet &middot; <span class="fpill" style="background:#C8102E">CLAIM</span> = one side, unverified &middot; <span class="fpill" style="background:#5B6770">SCHEDULED</span> = due after our cut-off. Scenes are drawn illustrations, not photographs. Every story happened or was first reported on Fri 4 Dec 2026. * $162B is Kyiv&rsquo;s claim, not a verified total; Duterte trial vote tentatively set for 16&ndash;17 Dec.</div>
 </div></body></html>

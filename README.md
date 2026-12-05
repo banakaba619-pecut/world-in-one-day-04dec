@@ -130,10 +130,10 @@ and reads the output back to confirm the copy is byte-for-byte identical.
 Two runs produce identical output (verified: same sha256 both runs — see
 below).
 
-## Verification (5 Dec 2026, re-verified after the masthead fix)
+## Verification (5 Dec 2026, re-verified after the ALSO/bottom fix)
 
-- `entry.png`: 1024×1024, **567,458 bytes**,
-  sha256 `89b04e7dbb033964cb03744be063a22d78e01e77748a48796a2b21075505ed59`
+- `entry.png`: 1024×1024, **566,408 bytes**,
+  sha256 `14f5625c344b4b28b89c9bc74cc8f9e187a9dcc696863392861523ef3b405f2c`
   (identical across two `main.ts` runs and two independent re-renders;
   grader-style repro: exit 0, same sha256, twice).
 - Render check: 0 broken images, 0 console errors, 0 page overflow, 0 card
@@ -143,8 +143,16 @@ below).
   16 px bold, max 2 lines.
 - Masthead (fix round): date 52 px, 1 line (text 543 px wide); sub-headline
   1 line, 6 teasers, sentence case; gold date box removed; "32 STORIES"
-  16 px bold + "TIMES UTC"; footer ends at 1007 px (17 px spare), no
+  16 px bold + "TIMES UTC"; footer ends at 1011 px (13 px spare), no
   overflow, page exactly 1024×1024.
+- ALSO/bottom (fix round): ALSO block full navy #12263F to row 32 (cream
+  headlines, gold numbers, light-grey sources; pills unchanged, 19/19 with
+  0,00 px edge spread); timeline times in red chips (6/6, single line,
+  8.5 px); map key shortened to a header above the map ("Pins 1–13 · every
+  story dated 4 December"); DATE CHECK border + header toned down to navy
+  #12263F, text unchanged; footer legend as coloured chips on a full navy
+  strip (OFFICIAL green, CONFIRMED blue, REPORTED orange, CLAIM red,
+  SCHEDULED grey).
 - Number audit (one value per key figure, checked across chip, summary,
   IN NUMBERS, timeline, and map): Papua 62 killed / 39 Wamena / 69 injured
   / 11,111 displaced · Kyiv 14 mourned (9 on 2 Dec + 5 on 3 Dec; 4 at the
@@ -162,7 +170,7 @@ below).
   1969 · Brent $91.63, gold −2.2% · TPNW 75 nations · IMO delayed to
   2029 · Niemann 68 → −8, McIlroy 6 back · Kim 44 years, 2 meetings
   with Xi.
-- File size note: 567,458 bytes is above the 300–400 KB target. The design
+- File size note: 566,408 bytes is above the 300–400 KB target. The design
   ladder was applied (scenes re-encoded q82 → q78); the PNG barely moved,
   because its size comes from flat-colour areas and text, not scene JPEG
   quality. No content was cut to chase the target — v1 shipped at
