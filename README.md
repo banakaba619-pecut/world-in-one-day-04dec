@@ -86,8 +86,8 @@ boat; the Pentagon probes a possible Iranian shoot-down. **Papua toll
 rises to 62** — 39 in Wamena, 69 injured, 11,111 displaced (police,
 13:50 WIT). Then: Kim returns home after 44 years; Sarov blast kills 5;
 KOSPI routs −5,0% as the AI rally ends; Italy strikes for 24 hours;
-Congo fighting rages on; Gaza force in 30–60 days; Lebanon "day of rage"
-(4th day); González comes home after 27 months in exile; leaflets over
+Congo fighting rages on; Gaza force in 30–60 days; Lebanon "day of rage";
+González comes home after 27 months in exile; leaflets over
 Havana; Sydney hits an actual 41,7°C. Plus 19 more in the ALSO list
 (now numbered 14–32): the shadow-fleet crackdown ($162B of Russian oil,
 Kyiv says), Eisenkot rejects Netanyahu, Russia builds up near Finland,
@@ -181,7 +181,7 @@ below).
   1969 · Brent $91.63, gold −2.2% · TPNW 75 nations · IMO delayed to
   2029 · Niemann 68 → −8, McIlroy 6 back · Kim 44 years, 2 meetings
   with Xi.
-- File size note: 567,028 bytes is above the 300–400 KB target. The design
+- File size note: 566,893 bytes is above the 300–400 KB target. The design
   ladder was applied (scenes re-encoded q82 → q78); the PNG barely moved,
   because its size comes from flat-colour areas and text, not scene JPEG
   quality. No content was cut to chase the target — v1 shipped at
