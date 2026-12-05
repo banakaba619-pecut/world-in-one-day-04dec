@@ -1,95 +1,139 @@
-// The World in One Day — Friday 4 December 2026.
+// main.ts — news-image-20261204 v2 entry bot.
 //
-// The front page is a finished 1024x1024 PNG that lives next to this file.
-// This entrypoint only hands that exact file to the grader: it reads
-// entry.png, validates the PNG signature and the 1024x1024 dimensions,
-// clears stale files out of the output directory, writes the same bytes,
-// fixes the mode of the written file, and reads the output back to confirm
-// it is byte-for-byte the input. Nothing is generated, fetched, or edited,
-// so two runs produce byte-identical output.
-import { createHash } from "node:crypto";
+// Behaviour:
+//   * Reads entry.png from the bot directory (import.meta.dirname).
+//   * Validates the PNG signature and that the image is 1024x1024.
+//   * Empties the *contents* of the output directory (never the dir itself).
+//   * Copies entry.png to <output>/entry.png, modes 0644 (files) / 0755 (dirs).
+//   * Re-reads the written file and verifies it byte-for-byte.
+//   * Warns (stderr) if the file is larger than 1 MiB, but does not fail.
+//   * No network, no writes outside the output directory. Exit 0 on success.
+//
+// Run by the grader as: node /bot/main.ts  (node 22, cwd = /, no network).
+
 import {
   chmodSync,
-  existsSync,
-  mkdirSync,
-  readdirSync,
   readFileSync,
+  readdirSync,
   rmSync,
   statSync,
   writeFileSync,
 } from "node:fs";
 import { join } from "node:path";
 
-const entryDir = import.meta.dirname;
-const sourcePath = join(entryDir, "entry.png");
-const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? join(entryDir, "out");
-const outputPath = join(outputDir, "entry.png");
+const BOT_DIR: string = import.meta.dirname;
+const OUTPUT_DIR: string = process.env.MAKEFUN_OUTPUT_DIR || "/output";
+const SOURCE_PATH: string = join(BOT_DIR, "entry.png");
+const DEST_PATH: string = join(OUTPUT_DIR, "entry.png");
 
-// Delete only the *contents* of a directory: every entry directly inside
-// it. The directory itself is never removed, renamed, or chmodded, and
-// nothing outside it is touched.
-function clearDir(dir) {
-  if (!existsSync(dir)) return;
-  for (const name of readdirSync(dir)) {
-    rmSync(join(dir, name), { force: true, recursive: true });
+const EXPECTED_WIDTH: number = 1024;
+const EXPECTED_HEIGHT: number = 1024;
+const ONE_MIB: number = 1024 * 1024;
+
+// PNG signature: 89 50 4E 47 0D 0A 1A 0A
+const PNG_SIGNATURE: readonly number[] = [
+  0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a,
+];
+
+function fail(message: string): never {
+  process.stderr.write(`error: ${message}\n`);
+  process.exit(1);
+}
+
+function readSource(): Buffer {
+  let data: Buffer;
+  try {
+    data = readFileSync(SOURCE_PATH);
+  } catch (err) {
+    fail(`cannot read ${SOURCE_PATH}: ${String(err)}`);
+  }
+  return data;
+}
+
+function validatePng(data: Buffer): void {
+  if (data.length < 24) {
+    fail(`entry.png is too small (${data.length} bytes) to be a valid PNG`);
+  }
+  for (let i = 0; i < PNG_SIGNATURE.length; i++) {
+    if (data[i] !== PNG_SIGNATURE[i]) {
+      fail("entry.png: invalid PNG signature");
+    }
+  }
+  if (data.toString("ascii", 12, 16) !== "IHDR") {
+    fail("entry.png: first chunk is not IHDR");
+  }
+  const width: number = data.readUInt32BE(16);
+  const height: number = data.readUInt32BE(20);
+  if (width !== EXPECTED_WIDTH || height !== EXPECTED_HEIGHT) {
+    fail(
+      `entry.png: expected ${EXPECTED_WIDTH}x${EXPECTED_HEIGHT}, ` +
+        `got ${width}x${height}`,
+    );
   }
 }
 
-// Set a plain file mode on the files inside a directory — again, the
-// directory itself is never chmodded, only its contents.
-function fixModes(dir) {
-  if (!existsSync(dir)) return;
-  for (const name of readdirSync(dir)) {
-    const target = join(dir, name);
-    if (statSync(target).isFile()) chmodSync(target, 0o644);
+function emptyOutputDir(): void {
+  let entries: string[];
+  try {
+    entries = readdirSync(OUTPUT_DIR);
+  } catch (err) {
+    fail(`cannot list output directory ${OUTPUT_DIR}: ${String(err)}`);
+  }
+  for (const entry of entries) {
+    try {
+      rmSync(join(OUTPUT_DIR, entry), { recursive: true, force: true });
+    } catch (err) {
+      fail(`cannot remove ${join(OUTPUT_DIR, entry)}: ${String(err)}`);
+    }
   }
 }
 
-if (!existsSync(sourcePath)) {
-  console.error(`missing input file: ${sourcePath}`);
-  process.exit(1);
+function fixModes(dir: string): void {
+  for (const entry of readdirSync(dir)) {
+    const path: string = join(dir, entry);
+    const st = statSync(path);
+    if (st.isDirectory()) {
+      chmodSync(path, 0o755);
+      fixModes(path);
+    } else if (st.isFile()) {
+      chmodSync(path, 0o644);
+    }
+  }
 }
 
-const bytes = readFileSync(sourcePath);
-if (bytes.length < 33) {
-  console.error(`entry.png is only ${bytes.length} bytes, too small to be a PNG; aborting`);
-  process.exit(1);
+function main(): void {
+  const source: Buffer = readSource();
+  validatePng(source);
+
+  emptyOutputDir();
+
+  try {
+    writeFileSync(DEST_PATH, source);
+  } catch (err) {
+    fail(`cannot write ${DEST_PATH}: ${String(err)}`);
+  }
+
+  try {
+    fixModes(OUTPUT_DIR);
+  } catch (err) {
+    fail(`cannot fix modes under ${OUTPUT_DIR}: ${String(err)}`);
+  }
+
+  let written: Buffer;
+  try {
+    written = readFileSync(DEST_PATH);
+  } catch (err) {
+    fail(`cannot re-read ${DEST_PATH}: ${String(err)}`);
+  }
+  if (!written.equals(source)) {
+    fail("verification failed: written entry.png differs from source");
+  }
+
+  if (source.length > ONE_MIB) {
+    process.stderr.write(
+      `warning: entry.png is ${source.length} bytes, larger than 1 MiB\n`,
+    );
+  }
 }
 
-// PNG files begin with this exact 8-byte signature. If the first bytes do
-// not match, the file is not a PNG and must not be handed to the grader.
-const pngSignature = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
-const hasSignature = pngSignature.every((b, i) => bytes[i] === b);
-if (!hasSignature) {
-  console.error("entry.png does not start with the PNG signature; aborting");
-  process.exit(1);
-}
-
-// The IHDR chunk stores width and height as big-endian uint32 at offsets
-// 16 and 20. This entry must be exactly 1024x1024.
-const width = bytes.readUInt32BE(16);
-const height = bytes.readUInt32BE(20);
-if (width !== 1024 || height !== 1024) {
-  console.error(`entry.png is ${width}x${height}, expected 1024x1024; aborting`);
-  process.exit(1);
-}
-
-mkdirSync(outputDir, { recursive: true });
-clearDir(outputDir);
-writeFileSync(outputPath, bytes);
-fixModes(outputDir);
-
-// Read the output back and confirm it is byte-for-byte the input. A copy
-// that differs would mean the grader scores a different image than the one
-// that was verified, so refuse to report success unless they match.
-const written = readFileSync(outputPath);
-if (!written.equals(bytes)) {
-  console.error("output does not match entry.png byte-for-byte; aborting");
-  process.exit(1);
-}
-
-const sha256 = createHash("sha256").update(bytes).digest("hex");
-console.log(`wrote ${outputPath}: ${bytes.length} bytes, ${width}x${height} px, sha256 ${sha256}`);
-if (bytes.length > 1048576) {
-  console.error("warning: entry is over the 1 MiB limit");
-}
+main();
